@@ -275,7 +275,7 @@ onUnmounted(() => {
 	}
 	.btn-download {
 		background: var(--accent);
-		color: #ffffff;
+		color: var(--on-accent);
 		padding: 0.8rem 2rem;
 		border-radius: 8px;
 		text-decoration: none;

@@ -303,7 +303,7 @@ function copyCode() {
 		cursor: pointer;
 		&:hover {
 			background: var(--accent);
-			color: #ffffff;
+			color: var(--on-accent);
 			border-color: var(--accent);
 		}
 	}

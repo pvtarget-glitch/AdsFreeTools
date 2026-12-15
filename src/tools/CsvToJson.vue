@@ -115,6 +115,7 @@
 </template>
 
 <script setup>
+import { normalizeDelimiter } from '@/utils/conversion.js'
 import DonateButton from '@/components/DonateButton.vue'
 import { ref } from 'vue'
 
@@ -146,8 +147,7 @@ function convert() {
 			return
 		}
 
-		const delimiter =
-			options.value.delimiter === '\t' ? '\t' : options.value.delimiter
+		const delimiter = normalizeDelimiter(options.value.delimiter)
 
 		let headers = []
 		let dataLines = lines

@@ -11,7 +11,6 @@
 				<div
 					class="preview-box"
 					:style="{
-						borderRadius: radiusValue,
 						borderTopLeftRadius: `${tl}px`,
 						borderTopRightRadius: `${tr}px`,
 						borderBottomRightRadius: `${br}px`,
@@ -194,7 +193,7 @@ function copy() {
 			cursor: pointer;
 			&:hover {
 				background: var(--accent);
-				color: #ffffff;
+				color: var(--on-accent);
 				border-color: var(--accent);
 			}
 		}

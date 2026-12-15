@@ -108,7 +108,7 @@ onMounted(() => {
 	// Demo URL
 	if (!urlInput.value) {
 		urlInput.value =
-			'https://adsfreetools.com/tools/url-parser?ref=demo&source=web'
+			'https://pvtarget-glitch.github.io/AdsFreeTools/?ref=demo&source=web#/tools/url-parser'
 		parse()
 	}
 })

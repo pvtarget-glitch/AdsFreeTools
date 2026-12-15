@@ -197,7 +197,7 @@ function copy() {
 		color: var(--text-secondary);
 		&.active {
 			background: var(--accent);
-			color: #ffffff;
+			color: var(--on-accent);
 			border-color: var(--accent);
 		}
 	}

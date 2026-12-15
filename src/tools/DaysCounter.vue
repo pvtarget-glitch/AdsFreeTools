@@ -263,8 +263,8 @@ async function copyShareText() {
 
 	const text =
 		mode.value === 'since'
-			? `📅 ${result.value.days} days since ${eventName.value || 'this date'}! That's ${result.value.years} years, ${result.value.months} months, and ${result.value.remainingDays} days. Generated at adsfreetools.com`
-			: `🎯 ${result.value.days} days until ${eventName.value || 'this date'}! The countdown is on! Generated at adsfreetools.com`
+			? `📅 ${result.value.days} days since ${eventName.value || 'this date'}! That's ${result.value.years} years, ${result.value.months} months, and ${result.value.remainingDays} days. Generated at pvtarget-glitch.github.io/AdsFreeTools`
+			: `🎯 ${result.value.days} days until ${eventName.value || 'this date'}! The countdown is on! Generated at pvtarget-glitch.github.io/AdsFreeTools`
 
 	try {
 		await navigator.clipboard.writeText(text)
@@ -346,7 +346,7 @@ onMounted(() => {
 
 		&.active {
 			background: var(--accent);
-			color: #ffffff;
+			color: var(--on-accent);
 			box-shadow: var(--shadow-md);
 		}
 

@@ -172,7 +172,7 @@ const totalPerPerson = computed(() =>
 	button {
 		padding: 0.75rem;
 		background: var(--accent);
-		color: #ffffff;
+		color: var(--on-accent);
 		border: none;
 		border-radius: 6px;
 		font-weight: 700;
@@ -231,7 +231,7 @@ const totalPerPerson = computed(() =>
 		justify-content: center;
 		&:hover {
 			background: var(--accent);
-			color: #ffffff;
+			color: var(--on-accent);
 		}
 	}
 	input {
@@ -250,7 +250,7 @@ const totalPerPerson = computed(() =>
 	background: var(--accent);
 	border-radius: 16px;
 	padding: 2rem;
-	color: #ffffff;
+	color: var(--on-accent);
 	display: flex;
 	flex-direction: column;
 	justify-content: space-between;

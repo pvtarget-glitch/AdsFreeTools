@@ -105,7 +105,7 @@ button,
 	font-size: 0.9375rem;
 	font-weight: 500;
 	line-height: 1.5;
-	color: #ffffff;
+	color: var(--on-accent);
 	background: var(--accent);
 	border: none;
 	border-radius: var(--radius-md);
@@ -422,5 +422,5 @@ textarea {
 
 ::selection {
 	background: var(--accent);
-	color: #ffffff;
+	color: var(--on-accent);
 }

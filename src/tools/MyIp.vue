@@ -14,7 +14,7 @@
 					class="ip-display"
 					:class="{ loading: loading, 'text-error': error }"
 				>
-					{{ error ? 'Error' : ip || 'Loading...' }}
+					{{ error ? 'Error' : ip || (loading ? 'Loading...' : 'Not checked') }}
 				</div>
 
 				<!-- Показываем текст ошибки, если есть -->
@@ -26,7 +26,7 @@
 					<button @click="copy" class="btn btn-copy" :disabled="!ip || !!error">
 						Copy IP
 					</button>
-					<button @click="fetchIp" class="btn btn-refresh">🔄 Refresh</button>
+					<button @click="fetchIp" class="btn btn-refresh" :disabled="loading">{{ ip ? 'Refresh' : 'Look up IP' }}</button>
 				</div>
 			</div>
 
@@ -52,8 +52,7 @@
 			<div class="privacy-note">
 				<span class="icon">🔒</span>
 				<span
-					>This tool queries api.ipify.org directly from your browser. We do not
-					log your IP.</span
+					>A lookup contacts ipify and ipapi directly. Both providers receive your IP address.</span
 				>
 			</div>
 		</div>
@@ -63,10 +62,10 @@
 
 <script setup>
 import DonateButton from '@/components/DonateButton.vue'
-import { onMounted, ref } from 'vue'
+import { ref } from 'vue'
 
 const ip = ref('')
-const loading = ref(true)
+const loading = ref(false)
 const details = ref(null)
 const error = ref(null) // ✅ Добавлено объявление переменной error
 
@@ -92,7 +91,7 @@ async function fetchIp() {
 		} catch {}
 	} catch (e) {
 		error.value =
-			'Could not determine IP address. Please disable adblocker or try again.'
+			'Could not determine IP address. Please try again.'
 	} finally {
 		loading.value = false
 	}
@@ -104,7 +103,6 @@ function copy() {
 	}
 }
 
-onMounted(fetchIp)
 </script>
 
 <style lang="scss" scoped>
@@ -182,7 +180,7 @@ onMounted(fetchIp)
 	font-size: 1.1rem;
 	border-radius: 8px;
 	background: var(--accent);
-	color: #ffffff;
+	color: var(--on-accent);
 	border: none;
 	cursor: pointer;
 	&:hover {

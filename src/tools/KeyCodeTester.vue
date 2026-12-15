@@ -178,7 +178,7 @@ onUnmounted(() => window.removeEventListener('keydown', handleKey))
 
 		&.active {
 			background: var(--accent);
-			color: #ffffff;
+			color: var(--on-accent);
 			transform: translateY(-2px);
 		}
 	}

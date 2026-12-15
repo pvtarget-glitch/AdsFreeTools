@@ -84,6 +84,7 @@
 <script setup>
 import DonateButton from '@/components/DonateButton.vue'
 import { marked } from 'marked'
+import DOMPurify from 'dompurify'
 import { ref } from 'vue'
 
 const markdown = ref('')
@@ -101,7 +102,11 @@ marked.setOptions({
 
 function convert() {
 	try {
-		html.value = marked(markdown.value)
+		html.value = DOMPurify.sanitize(marked(markdown.value), {
+		USE_PROFILES: { html: true },
+		FORBID_TAGS: ['style', 'img', 'video', 'audio', 'source', 'link', 'form'],
+		FORBID_ATTR: ['style', 'srcset'],
+	})
 	} catch {
 	}
 }

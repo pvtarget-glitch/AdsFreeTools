@@ -1,0 +1,10 @@
+services:
+  adsfreetools:
+    build:
+      context: .
+      args:
+        SITE_URL: ${SITE_URL:-}
+        VITE_USDT_TRC20_ADDRESS: ${VITE_USDT_TRC20_ADDRESS:-}
+    ports:
+      - "8080:80"
+    restart: unless-stopped

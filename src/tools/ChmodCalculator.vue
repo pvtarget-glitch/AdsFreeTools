@@ -188,7 +188,7 @@ function copy(text) {
 .result-card {
 	flex: 1;
 	background: var(--accent);
-	color: #ffffff;
+	color: var(--on-accent);
 	padding: 1.5rem;
 	border-radius: var(--radius-lg);
 	text-align: center;

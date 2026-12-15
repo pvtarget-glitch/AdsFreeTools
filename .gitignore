@@ -22,3 +22,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+REDDIT_POST.md
+playwright-report/
+test-results/
+.env
+.env.*

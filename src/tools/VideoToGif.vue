@@ -305,7 +305,7 @@ function clear() {
 	font-size: 1.1rem;
 	border-radius: 8px;
 	background: var(--accent);
-	color: #ffffff;
+	color: var(--on-accent);
 	border: none;
 	cursor: pointer;
 	transition: 0.2s;
@@ -342,7 +342,7 @@ function clear() {
 		display: inline-block;
 		padding: 1rem 2rem;
 		background: var(--accent);
-		color: #ffffff;
+		color: var(--on-accent);
 		border-radius: 8px;
 		text-decoration: none;
 		font-weight: 600;

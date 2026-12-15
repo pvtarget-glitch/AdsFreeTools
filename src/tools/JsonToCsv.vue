@@ -119,6 +119,7 @@
 </template>
 
 <script setup>
+import { normalizeDelimiter } from '@/utils/conversion.js'
 import DonateButton from '@/components/DonateButton.vue'
 import { ref } from 'vue'
 
@@ -161,8 +162,7 @@ function convert() {
 		const flatData = data.map(obj => flattenObject(obj))
 		const allKeys = [...new Set(flatData.flatMap(obj => Object.keys(obj)))]
 
-		const delimiter =
-			options.value.delimiter === '\t' ? '\t' : options.value.delimiter
+		const delimiter = normalizeDelimiter(options.value.delimiter)
 		const lines = []
 
 		// Add header

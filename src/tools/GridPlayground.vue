@@ -126,7 +126,7 @@ function copy() {
 
 		.grid-item {
 			background: var(--accent);
-			color: #ffffff;
+			color: var(--on-accent);
 			display: flex;
 			align-items: center;
 			justify-content: center;

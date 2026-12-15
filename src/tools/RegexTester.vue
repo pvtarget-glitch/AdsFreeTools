@@ -381,7 +381,7 @@ function escapeHtml(text) {
 
 		&.active {
 			background: var(--accent);
-			color: #ffffff;
+			color: var(--on-accent);
 			border-color: var(--accent);
 		}
 
