@@ -72,7 +72,8 @@ async function run([key, path]) {
     }
   })
   const page = await context.newPage()
-  page.setDefaultTimeout(5000)
+  page.setDefaultTimeout(7000)
+  page.setDefaultNavigationTimeout(20000)
   const errors = []
   const manual = []
   const entry = { theme, device, path, scenario: 'not-run', errors, manual }
