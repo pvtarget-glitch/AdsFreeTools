@@ -34,8 +34,13 @@ try {
   })
 
   async function open(path) {
-    await page.goto(site + '#/tools/' + path)
-    await page.locator('main h1').waitFor()
+    const route = '/tools/' + path
+    await page.goto(site + '#' + route)
+    await page.waitForFunction(route => {
+      const app = document.querySelector('#app')
+      return app?.__vue_app__?.config.globalProperties.$route?.path === route &&
+        app.querySelector('main h1')?.textContent.trim()
+    }, route, { timeout: 10000 })
   }
   await open('csv-to-json')
   await page.selectOption('#delimiter', { label: 'Tab' })
