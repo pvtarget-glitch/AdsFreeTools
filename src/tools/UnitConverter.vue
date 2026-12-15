@@ -216,7 +216,7 @@ watch(currentCategory, () => convert(1))
 		&.active {
 			background: var(--accent);
 			border-color: var(--accent);
-			color: var(--text-primary);
+			color: var(--on-accent);
 		}
 
 		&:hover:not(.active) {

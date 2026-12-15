@@ -35,7 +35,8 @@ function catalog(module) {
     if (item.tools || item.items)
       return add(item.tools || item.items, item.name || item.title || category)
     const name = item.name || item.title
-    const path = item.to || item.path || item.route || (item.slug && '/tools/' + item.slug)
+    const path =
+      item.to || item.path || item.route || (item.slug && '/tools/' + item.slug)
     assert(
       typeof name === 'string' &&
         typeof path === 'string' &&
@@ -67,7 +68,9 @@ async function checkPage(page, url, path) {
       const app = document.querySelector('#app')
       const route = app?.__vue_app__?.config.globalProperties.$route
       return (
-        route?.matched?.length && route.path === path && app.innerText.trim()
+        route?.matched?.length &&
+        route.path === path &&
+        app.querySelector('main h1')?.textContent.trim()
       )
     },
     path,
@@ -133,121 +136,142 @@ try {
     devUrl + 'src/config/tools.js',
   )
   const rows = catalog(config)
+  const selected = process.env.SMOKE_PATHS
+    ? rows.filter((tool) =>
+        process.env.SMOKE_PATHS.split(',').includes(tool.path),
+      )
+    : rows
+  assert(selected.length, 'No selected smoke routes')
   await index.close()
   console.log(
     rows.length + ' configured routes, ' + files.length + ' component files',
   )
-  const colors = new Map()
-  for (const theme of ['light', 'dark']) {
-    const context = await browser.newContext({
-      colorScheme: theme,
-      serviceWorkers: 'block',
-    })
-    // Adjust the storage key to match the application's theme store.
-    await context.addInitScript(
-      (theme) => localStorage.setItem('darkMode', String(theme === 'dark')),
-      theme,
-    )
-    const page = await context.newPage()
-    let current = theme + ' home'
-    page.on('pageerror', (e) => errors.add(current + ' runtime: ' + e.message))
-    page.on('console', (m) => {
-      if (m.type() === 'error' || m.text().includes('[Vue warn]'))
-        errors.add(current + ' ' + m.text())
-    })
-    page.on('response', (r) => {
-      if (r.status() >= 400)
-        errors.add(current + ' HTTP ' + r.status() + ' ' + r.url())
-    })
-    await page.route('**/*', (route) => {
-      const url = new URL(route.request().url())
-      if (
-        ['http:', 'https:'].includes(url.protocol) &&
-        ![new URL(site).origin, new URL(devUrl).origin].includes(url.origin)
-      ) {
-        errors.add(current + ' third-party request: ' + url.origin)
-        return route.abort()
-      }
-      return route.continue()
-    })
-    if (theme === 'light') await checkPwa(page, site)
-    for (const { path } of rows) {
-      current = theme + ' ' + path
-      try {
-        if (theme === 'light') {
-          await checkPage(page, devUrl, path)
-          await page.waitForFunction(
-            () => {
-              const files = new Set()
-              for (const el of document.querySelectorAll('#app *')) {
-                for (let vm = el.__vueParentComponent; vm; vm = vm.parent) {
-                  const f = vm.type.__file
-                    ?.replaceAll('\\', '/')
-                    .split('/src/tools/')[1]
-                  if (f && vm.isMounted && !vm.isUnmounted) files.add(f)
-                }
-              }
-              window.__smokeMounted = [...files]
-              return files.size
-            },
-            null,
-            { timeout: 5000 },
-          )
-          for (const file of await page.evaluate(() => window.__smokeMounted))
-            mounted.add(file)
+  const workers = Math.max(
+    1,
+    Math.min(4, Number(process.env.SMOKE_WORKERS) || 4),
+  )
+  const buckets = Array.from({ length: workers }, (_, i) =>
+    selected.filter((_, n) => n % workers === i),
+  )
+  async function checkBucket(rows, bucket) {
+    const colors = new Map()
+    for (const theme of ['light', 'dark']) {
+      const context = await browser.newContext({
+        colorScheme: theme,
+        serviceWorkers: 'block',
+      })
+      // Adjust the storage key to match the application's theme store.
+      await context.addInitScript(
+        (theme) => localStorage.setItem('darkMode', String(theme === 'dark')),
+        theme,
+      )
+      const page = await context.newPage()
+      let current = theme + ' home'
+      page.on('pageerror', (e) =>
+        errors.add(current + ' runtime: ' + e.message),
+      )
+      page.on('console', (m) => {
+        if (m.type() === 'error' || m.text().includes('[Vue warn]'))
+          errors.add(current + ' ' + m.text())
+      })
+      page.on('response', (r) => {
+        if (r.status() >= 400)
+          errors.add(current + ' HTTP ' + r.status() + ' ' + r.url())
+      })
+      await page.route('**/*', (route) => {
+        const url = new URL(route.request().url())
+        if (
+          ['http:', 'https:'].includes(url.protocol) &&
+          ![new URL(site).origin, new URL(devUrl).origin].includes(url.origin)
+        ) {
+          errors.add(current + ' third-party request: ' + url.origin)
+          return route.abort()
         }
-        await checkPage(page, site, path)
-        await page.reload({ waitUntil: 'domcontentloaded' })
-        await page.waitForFunction(
-          (path) => {
-            const app = document.querySelector('#app')
-            return (
-              app?.__vue_app__?.config.globalProperties.$route?.path === path &&
-              app.innerText.trim()
+        return route.continue()
+      })
+      if (theme === 'light' && bucket === 0) await checkPwa(page, site)
+      for (const [ordinal, { path }] of rows.entries()) {
+        current = theme + ' ' + path
+        if (ordinal % 10 === 0)
+          console.log(current, ordinal + 1, '/', rows.length)
+        try {
+          if (theme === 'light') {
+            await checkPage(page, devUrl, path)
+            await page.waitForFunction(
+              () => {
+                const files = new Set()
+                for (const el of document.querySelectorAll('#app *')) {
+                  for (let vm = el.__vueParentComponent; vm; vm = vm.parent) {
+                    const f = vm.type.__file
+                      ?.replaceAll('\\', '/')
+                      .split('/src/tools/')[1]
+                    if (f && vm.isMounted && !vm.isUnmounted) files.add(f)
+                  }
+                }
+                window.__smokeMounted = [...files]
+                return files.size
+              },
+              null,
+              { timeout: 5000 },
             )
-          },
-          path,
-          { timeout: 8000 },
-        )
-        await page.evaluate(() => document.fonts.ready.then(() => true))
-        const palette = await page.evaluate(() =>
-          ['html', 'body', '.app-shell', 'h1'].map((sel) => {
-            const el = document.querySelector(sel)
-            return (
-              el && [
-                getComputedStyle(el).color,
-                getComputedStyle(el).backgroundColor,
-              ]
-            )
-          }),
-        )
-        if (theme === 'light') colors.set(path, JSON.stringify(palette))
-        else if (colors.get(path) === JSON.stringify(palette))
-          errors.add(
-            current + ' unchanged theme: check storage key or theme selector',
+            for (const file of await page.evaluate(() => window.__smokeMounted))
+              mounted.add(file)
+          }
+          await checkPage(page, site, path)
+          await page.reload({ waitUntil: 'domcontentloaded' })
+          await page.waitForFunction(
+            (path) => {
+              const app = document.querySelector('#app')
+              return (
+                app?.__vue_app__?.config.globalProperties.$route?.path ===
+                  path && app.querySelector('main h1')?.textContent.trim()
+              )
+            },
+            path,
+            { timeout: 8000 },
           )
-        const result = await new AxeBuilder({ page })
-          .withRules(['color-contrast'])
-          .analyze()
-        for (const rule of result.violations)
-          for (const node of rule.nodes)
+          await page.evaluate(() => document.fonts.ready.then(() => true))
+          const palette = await page.evaluate(() =>
+            ['html', 'body', '.app-shell', 'h1'].map((sel) => {
+              const el = document.querySelector(sel)
+              return (
+                el && [
+                  getComputedStyle(el).color,
+                  getComputedStyle(el).backgroundColor,
+                ]
+              )
+            }),
+          )
+          if (theme === 'light') colors.set(path, JSON.stringify(palette))
+          else if (colors.get(path) === JSON.stringify(palette))
             errors.add(
-              current +
-                ' contrast ' +
-                node.target.join(' ') +
-                ' ' +
-                node.failureSummary,
+              current + ' unchanged theme: check storage key or theme selector',
             )
-        for (const rule of result.incomplete)
-          for (const node of rule.nodes)
-            skipped.add(current + ' manual review: ' + node.target.join(' '))
-      } catch (e) {
-        errors.add(current + ': ' + e.message)
+          const result = await new AxeBuilder({ page })
+            .withRules(['color-contrast'])
+            .analyze()
+          for (const rule of result.violations)
+            for (const node of rule.nodes)
+              errors.add(
+                current +
+                  ' contrast ' +
+                  node.target.join(' ') +
+                  ' ' +
+                  node.failureSummary,
+              )
+          for (const rule of result.incomplete)
+            for (const node of rule.nodes)
+              skipped.add(current + ' manual review: ' + node.target.join(' '))
+        } catch (e) {
+          console.error(current, e.message)
+          errors.add(current + ': ' + e.message)
+        }
       }
+      await context.close()
     }
-    await context.close()
   }
-  for (const f of files)
+  await Promise.all(buckets.filter((rows) => rows.length).map(checkBucket))
+  for (const f of process.env.SMOKE_PATHS ? [] : files)
     if (!mounted.has(f.replaceAll('\\', '/'))) errors.add('Not mounted: ' + f)
   console.log(
     'Mounted ' +

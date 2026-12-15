@@ -30,6 +30,7 @@ jobs:
       - run: node scripts/smoke-tools.mjs
         env:
           VITE_BASE: /AdsFreeTools/
+      - run: node scripts/smoke-conversions.mjs
       - run: test -s dist/sitemap.xml && test ! -f dist/CNAME
       - run: docker compose up -d --build
       - name: Check the Docker server and isolation headers
@@ -39,7 +40,7 @@ jobs:
           grep -qi '^Cross-Origin-Embedder-Policy: require-corp' headers
           test -s index
           curl -fsS http://localhost:8080/sitemap.xml > /dev/null
-          VITE_BASE=/ PREVIEW_URL=http://localhost:8080/ node scripts/smoke-tools.mjs
+          VITE_BASE=/ PREVIEW_URL=http://localhost:8080/ node scripts/smoke-conversions.mjs
       - if: always()
         run: docker compose down
       - uses: actions/upload-pages-artifact@v4

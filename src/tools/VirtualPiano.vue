@@ -151,7 +151,7 @@ onUnmounted(() => {
 		.label {
 			font-size: 0.8rem;
 			font-weight: 700;
-			color: #999;
+			color: #374151;
 		}
 
 		&.white {

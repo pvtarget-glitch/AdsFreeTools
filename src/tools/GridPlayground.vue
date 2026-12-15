@@ -185,7 +185,7 @@ function copy() {
 		right: 1rem;
 		background: rgba(255, 255, 255, 0.1);
 		border: none;
-		color: var(--text-secondary);
+		color: #ffffff;
 		padding: 0.25rem 0.75rem;
 		border-radius: 4px;
 		cursor: pointer;

@@ -174,7 +174,7 @@ onUnmounted(() => {
 }
 
 .btn-record {
-	background: var(--error);
+	background: #b91c1c;
 	color: #ffffff;
 	padding: 1rem 2rem;
 	font-size: 1.2rem;
@@ -184,7 +184,7 @@ onUnmounted(() => {
 	gap: 0.5rem;
 	transition: transform 0.2s;
 	&:hover {
-		background: darken(#ef4444, 10%);
+		background: #b91c1c;
 		transform: scale(1.05);
 	}
 	.icon {

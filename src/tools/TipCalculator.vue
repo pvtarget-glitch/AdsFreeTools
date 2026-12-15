@@ -179,11 +179,10 @@ const totalPerPerson = computed(() =>
 		font-size: 1.1rem;
 		cursor: pointer;
 		transition: 0.2s;
-		opacity: 0.7;
 
 		&.active,
 		&:hover {
-			opacity: 1;
+			box-shadow: 0 0 0 2px var(--bg-secondary), 0 0 0 4px var(--accent);
 			transform: translateY(-2px);
 		}
 	}
@@ -269,19 +268,18 @@ const totalPerPerson = computed(() =>
 		}
 		small {
 			font-size: 0.8rem;
-			opacity: 0.7;
 		}
 	}
 
 	.value {
 		font-size: 2.5rem;
 		font-weight: 800;
-		color: var(--accent-light);
+		color: var(--on-accent);
 	}
 
 	&.total .value {
 		font-size: 3.5rem;
-		color: #ffffff;
+		color: var(--on-accent);
 	}
 }
 

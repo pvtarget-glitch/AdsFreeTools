@@ -577,7 +577,7 @@ onMounted(() => {
 
 .discord-username {
 	font-weight: 600;
-	color: #5865f2;
+	color: #bcc6ff;
 	margin-bottom: 0.25rem;
 }
 
@@ -590,7 +590,7 @@ onMounted(() => {
 	background: rgba(88, 101, 242, 0.2);
 	padding: 0 0.25rem;
 	border-radius: 3px;
-	color: #00aff4;
+	color: #7dd3fc;
 }
 
 .info-box {

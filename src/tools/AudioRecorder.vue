@@ -245,10 +245,10 @@ onUnmounted(() => {
 		}
 	}
 	.btn-record {
-		background: var(--error);
+		background: #b91c1c;
 		color: #ffffff;
 		&:hover {
-			background: darken(#ef4444, 10%);
+			background: #b91c1c;
 		}
 	}
 	.btn-stop {
