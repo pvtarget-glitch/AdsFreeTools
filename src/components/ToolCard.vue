@@ -11,7 +11,9 @@
 			class="fav-btn"
 			:class="{ active: isFavorite(id) }"
 			@click.stop.prevent="toggleFavorite(id)"
-			title="Add to favorites"
+			:title="isFavorite(id) ? 'Remove from favorites' : 'Add to favorites'"
+			:aria-label="`Favorite: ${title}`"
+			:aria-pressed="isFavorite(id)"
 		>
 			★
 		</button>
@@ -154,7 +156,7 @@ const { toggleFavorite, isFavorite } = useUserPreferences()
 	}
 
 	&.active {
-		color: #f59e0b;
+		color: var(--warning);
 	}
 
 	@media (max-width: 480px) {

@@ -16,6 +16,7 @@ Functional fixtures check observable per-route behavior, including Unicode rende
 | Base64 | Browser binary strings failed on Cyrillic and emoji; the tool now encodes and decodes UTF-8 bytes. |
 | File Format Info | Text and image metadata are asynchronous; their result cards could render null metadata. The tool now waits for those results, ignores stale updates and revokes image URLs. Signature matching now removes display-only hex spacing so PNG/PDF and other known headers are recognized. |
 | Diff Checker, File Checksum, Regex Tester, Images to PDF, Twitter Splitter | Fixed readable foreground/background combinations on populated results. |
+| Home | Active favorite stars now use a theme-aware warning color and expose their pressed state. The browser fixture checks the control and its contrast in both themes. |
 | Twitter Splitter | A single oversized word produced an empty or oversize tweet. Long tokens now split at grapheme boundaries with the existing counting budget. |
 
 ## Limits
