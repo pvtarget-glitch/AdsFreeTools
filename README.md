@@ -1,4 +1,4 @@
-«Need server-side tools (yt-dlp media downloader, native FFmpeg converter, DNS/TLS inspector)? Check out **[AdsFreeToolsPlus]**(https://github.com/pvtarget-glitch/AdsFreeToolsPlus)!» 
+«Need server-side tools (yt-dlp media downloader, native FFmpeg converter, DNS/TLS inspector)? Check out [**AdsFreeToolsPlus**](https://github.com/pvtarget-glitch/AdsFreeToolsPlus)!» 
 # AdsFreeTools
 
 A privacy-first toolbox with 87 developer and everyday utilities. Convert files, format data, generate a QR code, and more in an installable PWA or a self-hosted Docker container. No ads, analytics, accounts, or application backend. File and text conversions run in the browser. My IP and Random Image Generator use third-party services only on request; browser text-to-speech may offer remote voices.
