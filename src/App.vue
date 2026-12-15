@@ -1,5 +1,5 @@
 <template>
-	<div id="app" :class="{ 'dark-mode': isDark }">
+	<div class="app-shell" :class="{ 'dark-mode': isDark }">
 		<Header />
 
 		<GlobalSearch />
@@ -25,7 +25,7 @@ provide('darkMode', { isDark, toggleDark })
 </script>
 
 <style lang="scss">
-#app {
+.app-shell {
 	min-height: 100vh;
 	display: flex;
 	flex-direction: column;

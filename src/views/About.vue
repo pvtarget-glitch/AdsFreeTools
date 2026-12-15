@@ -23,32 +23,26 @@
 				</li>
 				<li>✅ <strong>No Account Required</strong> — Just use the tools.</li>
 				<li>
-					✅ <strong>Client-Side Processing</strong> — Your data never leaves
-					your browser.
+					✅ <strong>Client-Side Processing</strong> — File and text conversions run in your browser.
 				</li>
 				<li>
 					✅ <strong>Open Source</strong> — Transparent code you can verify.
 				</li>
 				<li>
-					✅ <strong>Free Forever</strong> — Funded by voluntary donations, not
-					VC money.
+					✅ <strong>Free to use</strong> — No account or payment required.
 				</li>
 			</ul>
 
 			<h2>How It Works</h2>
 			<p>
-				All tools run <strong>100% in your browser</strong> using JavaScript.
-				When you upload a file or paste text, it's processed locally on your
-				device. We literally cannot see what you're doing — there's no server
-				storing your data.
+				File and text conversions run in your browser. The My IP and Random Image tools use optional network requests. <router-link to="/privacy">See the privacy page</router-link> for details.
 			</p>
 
 			<h2>Support Us</h2>
 			<p>
 				This project is maintained by privacy enthusiasts in their free time. If
 				you find it useful, consider
-				<router-link to="/support">supporting us</router-link> with a small
-				donation. Every coffee helps! ☕
+				<router-link to="/support">supporting us</router-link> on GitHub.
 			</p>
 		</section>
 	</div>

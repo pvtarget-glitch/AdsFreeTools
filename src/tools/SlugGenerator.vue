@@ -53,7 +53,7 @@
 				<p>
 					A slug is the part of a URL that identifies a particular page on a
 					website in a readable form. e.g.
-					<code>adsfreetools.com/tools/<strong>slug-generator</strong></code>
+					<code>pvtarget-glitch.github.io/AdsFreeTools/#/tools/<strong>slug-generator</strong></code>
 				</p>
 			</div>
 		</div>
@@ -191,7 +191,7 @@ function copy() {
 			cursor: pointer;
 			&.active {
 				background: var(--accent);
-				color: #ffffff;
+				color: var(--on-accent);
 				border-color: var(--accent);
 			}
 		}

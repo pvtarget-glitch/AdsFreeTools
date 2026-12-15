@@ -245,10 +245,10 @@ onUnmounted(() => {
 		}
 	}
 	.btn-record {
-		background: var(--error);
+		background: #b91c1c;
 		color: #ffffff;
 		&:hover {
-			background: darken(#ef4444, 10%);
+			background: #b91c1c;
 		}
 	}
 	.btn-stop {
@@ -275,7 +275,7 @@ onUnmounted(() => {
 	}
 	.btn-download {
 		background: var(--accent);
-		color: #ffffff;
+		color: var(--on-accent);
 		padding: 0.8rem 2rem;
 		border-radius: 8px;
 		text-decoration: none;

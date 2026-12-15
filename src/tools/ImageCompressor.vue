@@ -272,13 +272,13 @@ const formatSize = bytes => {
 		position: absolute;
 		top: -10px;
 		left: -10px;
-		background: var(--text-secondary);
-		color: var(--text-secondary);
+		background: #475569;
+		color: #ffffff;
 		font-size: 0.75rem;
 		padding: 0.2rem 0.5rem;
 		border-radius: 4px;
 		&.success {
-			background: var(--success);
+			background: #047857;
 		}
 	}
 }

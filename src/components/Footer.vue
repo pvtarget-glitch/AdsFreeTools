@@ -6,7 +6,7 @@
 					<h3>AdsFreeTools</h3>
 					<p class="text-muted">
 						Privacy-first toolkit.<br />
-						No ads. No tracking. No BS.
+						No ads or analytics.
 					</p>
 				</div>
 
@@ -22,31 +22,14 @@
 
 				<div class="footer-section">
 					<h4>Support</h4>
-					<ul>
-						<li>
-							<a
-								href="https://www.donationalerts.com/r/your_username"
-								target="_blank"
-								rel="noopener"
-								>DonationAlerts</a
-							>
-						</li>
-						<li>
-							<a
-								href="https://boosty.to/your_username"
-								target="_blank"
-								rel="noopener"
-								>Boosty</a
-							>
-						</li>
-					</ul>
+					<ul><li><a href="https://github.com/pvtarget-glitch/AdsFreeTools" target="_blank" rel="noopener noreferrer">Star on GitHub ↗</a></li></ul>
 				</div>
 			</div>
 
 			<div class="footer-bottom">
 				<p class="text-muted">
 					🍪 This site has ZERO cookies | Made with ❤️ by privacy enthusiasts |
-					<a href="https://github.com/yourusername/adsfreetools" target="_blank"
+					<a href="https://github.com/pvtarget-glitch/AdsFreeTools" target="_blank" rel="noopener noreferrer"
 						>Open Source</a
 					>
 				</p>

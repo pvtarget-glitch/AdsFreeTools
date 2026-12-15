@@ -20,17 +20,22 @@
 					<label><input type="checkbox" v-model="grayscale" /> Grayscale</label>
 					<label><input type="checkbox" v-model="blur" /> Blur</label>
 				</div>
-				<button @click="refresh" class="btn">Generate New</button>
+				<button @click="refresh" class="btn">Load from Picsum</button>
 			</div>
 
+			<p>Loading an image sends a network request to Picsum.</p>
 			<div class="preview-area">
 				<img
-					:src="imageUrl"
+					v-if="previewUrl"
+					:src="previewUrl"
 					alt="Random Placeholder"
+					crossorigin="anonymous"
 					@load="loading = false"
+					@error="loading = false; error = true"
 					v-show="!loading"
 				/>
 				<div v-if="loading" class="loading">Loading...</div>
+				<p v-if="error" role="status">Could not load the image. Try again.</p>
 			</div>
 
 			<div class="url-box">
@@ -54,10 +59,11 @@ const height = ref(400)
 const grayscale = ref(false)
 const blur = ref(false)
 const seed = ref(Date.now())
-const loading = ref(true)
+const loading = ref(false)
+const error = ref(false)
+const previewUrl = ref('')
 
 const imageUrl = computed(() => {
-	loading.value = true
 	let url = `https://picsum.photos/${width.value}/${height.value}?random=${seed.value}`
 	if (grayscale.value) url += '&grayscale'
 	if (blur.value) url += '&blur'
@@ -66,6 +72,9 @@ const imageUrl = computed(() => {
 
 function refresh() {
 	seed.value = Date.now()
+	error.value = false
+	loading.value = true
+	previewUrl.value = imageUrl.value
 }
 
 function copy() {
@@ -184,7 +193,7 @@ function copy() {
 		.btn-copy {
 			padding: 0 1.5rem;
 			background: var(--accent);
-			color: #ffffff;
+			color: var(--on-accent);
 			border: none;
 			border-radius: 6px;
 			cursor: pointer;

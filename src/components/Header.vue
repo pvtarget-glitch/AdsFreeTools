@@ -162,8 +162,8 @@ onMounted(() => {
 }
 
 .btn-install {
-	background: var(--accent);
-	color: var(--text-secondary);
+	background: #1d4ed8;
+	color: #ffffff;
 	border: none;
 	padding: 0.5rem 1rem;
 	border-radius: 20px;
@@ -172,7 +172,7 @@ onMounted(() => {
 	cursor: pointer;
 
 	&:hover {
-		background: var(--accent-hover);
+		background: #1e40af;
 	}
 }
 

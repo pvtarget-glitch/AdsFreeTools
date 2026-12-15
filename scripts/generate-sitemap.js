@@ -1,38 +1,39 @@
-import fs from 'fs'
-import { tools } from '../src/config/tools.js'
-
-const DOMAIN = 'https://adsfreetools.com'
-
-const staticPages = [
-	{ url: '/', priority: '1.0' },
-	{ url: '/about', priority: '0.5' },
-	{ url: '/support', priority: '0.6' },
-	{ url: '/privacy', priority: '0.5' },
-]
-
-let sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+// Run after Vite emits dist/. All hash routes share the same HTTP document.
+void import('node:fs/promises')
+  .then(async ({ access, copyFile, writeFile }) => {
+    await access('dist/index.html')
+    await copyFile('LICENSE', 'dist/LICENSE.txt')
+    const origin = new URL(
+      process.env.SITE_URL || 'https://pvtarget-glitch.github.io/AdsFreeTools/',
+    )
+    if (
+      !['https:', 'http:'].includes(origin.protocol) ||
+      origin.search ||
+      origin.hash ||
+      origin.username ||
+      origin.password ||
+      !origin.pathname.endsWith('/')
+    ) {
+      throw new Error(
+        'Expected an HTTP(S) base URL ending in / without credentials, query or hash',
+      )
+    }
+    const url = origin.href
+      .replaceAll('&', '&amp;')
+      .replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;')
+    const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>${url}</loc></url>
+</urlset>
 `
-
-// Добавляем статические страницы
-staticPages.forEach(page => {
-	sitemap += `  <url>
-    <loc>${DOMAIN}${page.url}</loc>
-    <priority>${page.priority}</priority>
-  </url>
-`
-})
-
-// Добавляем инструменты
-tools.forEach(tool => {
-	sitemap += `  <url>
-    <loc>${DOMAIN}${tool.to}</loc>
-    <priority>0.8</priority>
-  </url>
-`
-})
-
-sitemap += `</urlset>`
-
-fs.writeFileSync('public/sitemap.xml', sitemap)
-console.log('✅ Sitemap generated successfully!')
+    await writeFile('dist/sitemap.xml', sitemap)
+    await writeFile(
+      'dist/robots.txt',
+      'User-agent: *\nAllow: /\n\nSitemap: ' + origin.href + 'sitemap.xml\n',
+    )
+  })
+  .catch((error) => {
+    console.error(error)
+    process.exitCode = 1
+  })

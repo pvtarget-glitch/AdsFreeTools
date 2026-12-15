@@ -175,7 +175,7 @@ function copy() {
 			border-radius: 4px;
 			&.active {
 				background: var(--accent);
-				color: #ffffff;
+				color: var(--on-accent);
 			}
 		}
 	}
@@ -196,7 +196,7 @@ function copy() {
 		color: var(--text-secondary);
 		&:hover {
 			background: var(--accent);
-			color: #ffffff;
+			color: var(--on-accent);
 		}
 	}
 }
@@ -220,7 +220,7 @@ function copy() {
 
 		&.active {
 			background: var(--accent);
-			color: #ffffff;
+			color: var(--on-accent);
 			border-color: var(--accent);
 		}
 	}
@@ -246,7 +246,7 @@ function copy() {
 			/* Активный стиль */
 			&.active {
 				background: var(--accent);
-				color: #ffffff;
+				color: var(--on-accent);
 				border-color: var(--accent);
 			}
 
@@ -295,7 +295,7 @@ function copy() {
 			/* Активный стиль */
 			&.active {
 				background: var(--accent);
-				color: #ffffff;
+				color: var(--on-accent);
 				border-color: var(--accent);
 			}
 

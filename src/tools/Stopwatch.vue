@@ -154,7 +154,7 @@ onUnmounted(() => {
 
 	/* ИСПРАВЛЕНИЕ: Используем CSS filter вместо Sass darken */
 	.btn-start {
-		background: var(--success);
+		background: #047857;
 		color: #ffffff;
 		border: none;
 		transition: filter 0.2s;
@@ -164,7 +164,7 @@ onUnmounted(() => {
 	}
 
 	.btn-stop {
-		background: var(--error);
+		background: #b91c1c;
 		color: #ffffff;
 		border: none;
 		transition: filter 0.2s;

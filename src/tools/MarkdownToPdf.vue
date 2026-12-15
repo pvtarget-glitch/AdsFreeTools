@@ -90,6 +90,7 @@ import DonateButton from '@/components/DonateButton.vue'
 import html2canvas from 'html2canvas'
 import jsPDF from 'jspdf'
 import { marked } from 'marked'
+import DOMPurify from 'dompurify'
 import { computed, ref } from 'vue'
 
 const markdown = ref('')
@@ -103,7 +104,11 @@ const settings = ref({
 
 const htmlPreview = computed(() => {
 	if (!markdown.value) return ''
-	return marked(markdown.value)
+	return DOMPurify.sanitize(marked(markdown.value), {
+		USE_PROFILES: { html: true },
+		FORBID_TAGS: ['style', 'img', 'video', 'audio', 'source', 'link', 'form'],
+		FORBID_ATTR: ['style', 'srcset'],
+	})
 })
 
 async function generatePDF() {

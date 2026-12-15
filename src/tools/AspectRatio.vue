@@ -197,7 +197,7 @@ function calcH2() {
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		color: white;
+		color: var(--on-accent);
 		font-weight: 700;
 		font-size: 1.5rem;
 		box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);

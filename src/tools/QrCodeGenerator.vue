@@ -162,7 +162,7 @@ import DonateButton from '@/components/DonateButton.vue'
 import QRCode from 'qrcode'
 import { onMounted, ref } from 'vue'
 
-const content = ref('https://adsfreetools.com')
+const content = ref('https://pvtarget-glitch.github.io/AdsFreeTools/')
 const size = ref(300)
 const fgColor = ref('#000000')
 const bgColor = ref('#FFFFFF')

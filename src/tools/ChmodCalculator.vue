@@ -188,7 +188,7 @@ function copy(text) {
 .result-card {
 	flex: 1;
 	background: var(--accent);
-	color: #ffffff;
+	color: var(--on-accent);
 	padding: 1.5rem;
 	border-radius: var(--radius-lg);
 	text-align: center;
@@ -211,15 +211,15 @@ function copy(text) {
 		position: absolute;
 		top: 1rem;
 		right: 1rem;
-		background: rgba(255, 255, 255, 0.2);
+		background: var(--accent);
 		border: none;
-		color: var(--text-primary);
+		color: var(--on-accent);
 		padding: 0.25rem 0.75rem;
 		border-radius: 4px;
 		font-size: 0.8rem;
 		cursor: pointer;
 		&:hover {
-			background: rgba(255, 255, 255, 0.3);
+			background: var(--accent-hover);
 		}
 	}
 }

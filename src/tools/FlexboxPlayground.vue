@@ -127,7 +127,7 @@ const containerStyles = computed(() => ({
 			width: 60px;
 			height: 60px;
 			background: var(--accent);
-			color: #ffffff;
+			color: var(--on-accent);
 			display: flex;
 			align-items: center;
 			justify-content: center;
@@ -179,7 +179,7 @@ const containerStyles = computed(() => ({
 		cursor: pointer;
 		&.active {
 			background: var(--accent);
-			color: #ffffff;
+			color: var(--on-accent);
 			border-color: var(--accent);
 		}
 	}

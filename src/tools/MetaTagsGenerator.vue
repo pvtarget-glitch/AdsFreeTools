@@ -297,13 +297,14 @@ function copyCode() {
 	}
 	.btn-copy {
 		background: var(--bg-tertiary);
+		color: var(--text-primary);
 		border: 1px solid var(--border);
 		padding: 0.5rem 1rem;
 		border-radius: 4px;
 		cursor: pointer;
 		&:hover {
 			background: var(--accent);
-			color: #ffffff;
+			color: var(--on-accent);
 			border-color: var(--accent);
 		}
 	}

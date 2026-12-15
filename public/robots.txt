@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://adsfreetools.com/sitemap.xml
+Sitemap: https://pvtarget-glitch.github.io/AdsFreeTools/sitemap.xml

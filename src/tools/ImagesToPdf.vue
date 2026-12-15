@@ -459,7 +459,7 @@ async function addFourImagesToPage(pdf, images) {
 	top: 0.5rem;
 	left: 0.5rem;
 	background: var(--accent);
-	color: #ffffff;
+	color: var(--on-accent);
 	width: 24px;
 	height: 24px;
 	border-radius: 50%;

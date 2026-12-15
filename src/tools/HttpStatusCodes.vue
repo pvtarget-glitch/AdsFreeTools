@@ -207,19 +207,19 @@ function getClass(code) {
 	}
 
 	&.info .code-num {
-		color: #3b82f6;
+		color: var(--accent);
 	}
 	&.success .code-num {
-		color: #10b981;
+		color: var(--success);
 	}
 	&.redirect .code-num {
-		color: #f59e0b;
+		color: var(--warning);
 	}
 	&.client-error .code-num {
-		color: #ef4444;
+		color: var(--error);
 	}
 	&.server-error .code-num {
-		color: #8b5cf6;
+		color: var(--accent);
 	}
 }
 

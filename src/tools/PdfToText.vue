@@ -112,11 +112,11 @@
 <script setup>
 import DonateButton from '@/components/DonateButton.vue'
 import * as pdfjsLib from 'pdfjs-dist'
+import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url'
 
 import { computed, ref } from 'vue'
 
-pdfjsLib.GlobalWorkerOptions.workerSrc =
-	'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'
+pdfjsLib.GlobalWorkerOptions.workerSrc = workerUrl
 
 const isDragging = ref(false)
 const pdfFile = ref(null)
@@ -176,7 +176,7 @@ async function extractText() {
 
 	try {
 		const arrayBuffer = await pdfFile.value.arrayBuffer()
-		const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise
+		const pdf = await pdfjsLib.getDocument({ data: arrayBuffer, isEvalSupported: false }).promise
 
 		totalPages.value = pdf.numPages
 		let fullText = ''

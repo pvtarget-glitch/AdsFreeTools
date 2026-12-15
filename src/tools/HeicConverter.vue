@@ -13,6 +13,7 @@
 					@change="handleFile"
 					id="heic-input"
 					accept=".heic,.heif"
+					:disabled="isProcessing"
 					hidden
 				/>
 				<label for="heic-input" class="drop-zone">
@@ -49,17 +50,24 @@
 </template>
 
 <script setup>
+import { firstBlob } from '@/utils/conversion.js'
 import DonateButton from '@/components/DonateButton.vue'
 import heic2any from 'heic2any'
-import { ref } from 'vue'
+import { onBeforeUnmount, ref } from 'vue'
 
 const result = ref(null)
 const isProcessing = ref(false)
 const fileName = ref('')
+let disposed = false
+onBeforeUnmount(() => {
+	disposed = true
+	if (result.value) URL.revokeObjectURL(result.value)
+})
 
 async function handleFile(e) {
 	const file = e.target.files[0]
-	if (!file) return
+	if (!file || isProcessing.value) return
+	if (result.value) URL.revokeObjectURL(result.value)
 
 	fileName.value = file.name.replace(/\.[^/.]+$/, '')
 	isProcessing.value = true
@@ -72,9 +80,9 @@ async function handleFile(e) {
 			quality: 0.8,
 		})
 
-		result.value = URL.createObjectURL(blob)
+		if (!disposed) result.value = URL.createObjectURL(firstBlob(blob))
 	} catch (e) {
-		alert('Error converting file. Make sure it is a valid HEIC image.')
+		if (!disposed) alert('Error converting file. Make sure it is a valid HEIC image.')
 	} finally {
 		isProcessing.value = false
 	}
@@ -144,7 +152,7 @@ async function handleFile(e) {
 		display: inline-block;
 		padding: 1rem 2rem;
 		background: var(--accent);
-		color: #ffffff;
+		color: var(--on-accent);
 		border-radius: 8px;
 		text-decoration: none;
 		font-weight: 600;

@@ -151,7 +151,7 @@ onUnmounted(() => {
 		.label {
 			font-size: 0.8rem;
 			font-weight: 700;
-			color: #999;
+			color: #374151;
 		}
 
 		&.white {
@@ -176,7 +176,8 @@ onUnmounted(() => {
 			margin-right: -15px;
 			z-index: 2;
 			border-radius: 0 0 4px 4px;
-			color: var(--text-secondary);
+			color: #f1f5f9;
+			.label { color: inherit; }
 			&.active {
 				background: #333;
 				transform: translateY(2px);

@@ -420,7 +420,7 @@ function clear() {
 
 		&.active {
 			background: var(--accent);
-			color: #ffffff;
+			color: var(--on-accent);
 		}
 
 		&:hover:not(.active) {
@@ -539,7 +539,7 @@ function clear() {
 
 		&.active {
 			background: var(--accent);
-			color: #ffffff;
+			color: var(--on-accent);
 			border-color: var(--accent);
 		}
 

@@ -392,7 +392,7 @@ function analyze() {
 
 		&.active {
 			background: var(--accent);
-			color: #ffffff;
+			color: var(--on-accent);
 		}
 
 		&:hover:not(.active) {

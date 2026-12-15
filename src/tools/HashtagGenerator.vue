@@ -283,7 +283,7 @@ function copyTag(tag) {
 
 		&:hover {
 			background: var(--accent);
-			color: #ffffff;
+			color: var(--on-accent);
 			transform: translateY(-2px);
 		}
 
