@@ -271,10 +271,10 @@ function clear() {
 		font-weight: 600;
 
 		&.additions {
-			color: #22c55e;
+			color: var(--success);
 		}
 		&.deletions {
-			color: #ef4444;
+			color: var(--error);
 		}
 		&.unchanged {
 			color: var(--text-secondary);
@@ -347,7 +347,7 @@ function clear() {
 		background: rgba(34, 197, 94, 0.1);
 
 		.line-prefix {
-			color: #22c55e;
+			color: var(--success);
 		}
 	}
 
@@ -355,7 +355,7 @@ function clear() {
 		background: rgba(239, 68, 68, 0.1);
 
 		.line-prefix {
-			color: #ef4444;
+			color: var(--error);
 		}
 	}
 

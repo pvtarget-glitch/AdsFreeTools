@@ -174,6 +174,9 @@ function copy() {
 	position: relative;
 
 	pre {
+		white-space: pre-wrap;
+		overflow-wrap: anywhere;
+		max-width: 100%;
 		margin: 0;
 		font-family: monospace;
 		line-height: 1.5;

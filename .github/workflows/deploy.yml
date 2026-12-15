@@ -32,6 +32,15 @@ jobs:
         env:
           VITE_BASE: /AdsFreeTools/
       - run: node scripts/smoke-conversions.mjs
+      - run: node scripts/audit-ui.mjs
+        env:
+          AUDIT_REPORT: audit-ui-results.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: audit-ui-results
+          path: audit-ui-results.json
+          if-no-files-found: ignore
       - run: test -s dist/sitemap.xml && test -s dist/THIRD_PARTY_LICENSES.md && test ! -f dist/CNAME
       - run: docker compose up -d --build
       - name: Check the Docker server and isolation headers

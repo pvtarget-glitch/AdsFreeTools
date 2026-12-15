@@ -85,7 +85,7 @@
 						</div>
 					</div>
 
-					<div class="info-card" v-if="fileInfo.isImage">
+					<div class="info-card" v-if="fileInfo.isImage && imageInfo">
 						<h4>🖼️ Image Details</h4>
 						<div class="info-item">
 							<span>Dimensions:</span>
@@ -104,7 +104,7 @@
 						</div>
 					</div>
 
-					<div class="info-card" v-if="fileInfo.isText">
+					<div class="info-card" v-if="fileInfo.isText && textInfo">
 						<h4>📝 Text File Details</h4>
 						<div class="info-item">
 							<span>Lines:</span>
@@ -199,10 +199,12 @@ function handleFileSelect(e) {
 }
 
 async function analyzeFile(selectedFile) {
+	clearFile()
 	file.value = selectedFile
 
 	// Read first bytes for magic number detection
 	const buffer = await readFirstBytes(selectedFile, 16)
+	if (file.value !== selectedFile) return
 	const magicBytes = bufferToHex(buffer)
 
 	const detectedType = detectFileType(buffer, selectedFile.name)
@@ -369,10 +371,10 @@ function detectFileType(buffer, filename) {
 		},
 	}
 
-	const hex = bufferToHex(buffer)
+	const hex = bufferToHex(buffer).replaceAll(' ', '')
 
 	for (const [sig, info] of Object.entries(signatures)) {
-		if (hex.startsWith(sig.replace(/\s/g, ' '))) {
+		if (hex.startsWith(sig.replace(/\s/g, ''))) {
 			return info
 		}
 	}
@@ -434,11 +436,15 @@ function detectFileType(buffer, filename) {
 	)
 }
 
-function analyzeImage(file) {
+function analyzeImage(selectedFile) {
 	const img = new Image()
-	const url = URL.createObjectURL(file)
+	const url = URL.createObjectURL(selectedFile)
 
 	img.onload = () => {
+		if (file.value !== selectedFile) {
+			URL.revokeObjectURL(url)
+			return
+		}
 		imageInfo.value = {
 			width: img.width,
 			height: img.height,
@@ -448,11 +454,13 @@ function analyzeImage(file) {
 		imagePreview.value = url
 	}
 
+	img.onerror = () => URL.revokeObjectURL(url)
 	img.src = url
 }
 
-async function analyzeText(file) {
-	const text = await file.text()
+async function analyzeText(selectedFile) {
+	const text = await selectedFile.text()
+	if (file.value !== selectedFile) return
 
 	textInfo.value = {
 		lines: text.split('\n').length,
@@ -476,6 +484,7 @@ function formatFileSize(bytes) {
 }
 
 function clearFile() {
+	if (imagePreview.value) URL.revokeObjectURL(imagePreview.value)
 	file.value = null
 	fileInfo.value = null
 	imageInfo.value = null
