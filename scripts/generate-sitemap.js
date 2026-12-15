@@ -1,7 +1,8 @@
 // Run after Vite emits dist/. All hash routes share the same HTTP document.
 void import('node:fs/promises')
-  .then(async ({ access, writeFile }) => {
+  .then(async ({ access, copyFile, writeFile }) => {
     await access('dist/index.html')
+    await copyFile('LICENSE', 'dist/LICENSE.txt')
     const origin = new URL(
       process.env.SITE_URL || 'https://pvtarget-glitch.github.io/AdsFreeTools/',
     )

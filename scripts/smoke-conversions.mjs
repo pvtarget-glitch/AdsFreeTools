@@ -92,7 +92,7 @@ try {
 
   assert.deepEqual(errors, [])
   console.log(
-    'CSV Tab round-trip same-origin PDF text/image conversion and offline PWA reload passed',
+    'CSV/TSV conversion, same-origin PDF text/image conversion and offline PWA reload passed',
   )
 } finally {
   await browser.close()

@@ -4,6 +4,7 @@ import { VitePWA } from 'vite-plugin-pwa'
 
 export default defineConfig({
 	base: process.env.VITE_BASE || '/AdsFreeTools/',
+	build: { license: { fileName: 'THIRD_PARTY_LICENSES.md' } },
 	plugins: [
 		vue(),
 		VitePWA({

@@ -29,6 +29,7 @@
 					v-if="previewUrl"
 					:src="previewUrl"
 					alt="Random Placeholder"
+					crossorigin="anonymous"
 					@load="loading = false"
 					@error="loading = false; error = true"
 					v-show="!loading"

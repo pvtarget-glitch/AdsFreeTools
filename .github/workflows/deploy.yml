@@ -27,11 +27,12 @@ jobs:
       - run: npm run build
         env:
           VITE_BASE: /AdsFreeTools/
+          VITE_USDT_TRC20_ADDRESS: ${{ vars.VITE_USDT_TRC20_ADDRESS }}
       - run: node scripts/smoke-tools.mjs
         env:
           VITE_BASE: /AdsFreeTools/
       - run: node scripts/smoke-conversions.mjs
-      - run: test -s dist/sitemap.xml && test ! -f dist/CNAME
+      - run: test -s dist/sitemap.xml && test -s dist/THIRD_PARTY_LICENSES.md && test ! -f dist/CNAME
       - run: docker compose up -d --build
       - name: Check the Docker server and isolation headers
         run: |

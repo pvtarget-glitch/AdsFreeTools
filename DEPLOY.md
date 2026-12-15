@@ -4,4 +4,4 @@ In **Settings → Pages**, choose **GitHub Actions**. The workflow tests PRs wit
 
 For Docker, run `docker compose up -d --build` and open http://localhost:8080/. Build uses `VITE_BASE=/`. Deploy behind an HTTPS reverse proxy at the origin root and preserve both isolation headers. For a public mirror, set `SITE_URL` to the canonical deployment URL.
 
-If you configure a real TRON address, set `VITE_USDT_TRC20_ADDRESS` before building. It is intentionally public in the bundle. Without it, USDT is hidden; GitHub Stars remain available.
+If you configure a real TRON address, set `VITE_USDT_TRC20_ADDRESS` before building (or set the repository Actions variable with that name for Pages). It is intentionally public in the bundle. Without it, USDT is hidden; GitHub Stars remain available.

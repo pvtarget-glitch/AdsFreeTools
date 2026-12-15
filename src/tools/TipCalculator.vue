@@ -268,6 +268,7 @@ const totalPerPerson = computed(() =>
 		}
 		small {
 			font-size: 0.8rem;
+			color: var(--on-accent);
 		}
 	}
 
