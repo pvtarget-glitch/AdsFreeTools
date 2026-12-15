@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { readFile } from 'node:fs/promises'
 import { chromium } from 'playwright'
 import { PDFDocument } from 'pdf-lib'
 import { preview } from 'vite'
@@ -85,6 +86,33 @@ try {
     { timeout: 15000 },
   )
 
+  await open('border-radius')
+  await page.locator('.slider-group.tl input').fill('87')
+  assert.equal(await page.locator('.preview-box').evaluate(el => el.style.borderTopLeftRadius), '87px')
+  assert.equal(await page.locator('.preview-box').evaluate(el => el.style.borderTopRightRadius), '50px')
+
+  await open('image-compressor')
+  const icon = await readFile(new URL('../public/icon-192.png', import.meta.url))
+  await page.locator('#file-input').setInputFiles({ name: 'smoke.png', mimeType: 'image/png', buffer: icon })
+  await page.waitForFunction(() => !!document.querySelector('.img-box img[alt="Compressed"]')?.naturalWidth)
+  await page.evaluate(() => window.dispatchEvent(new Event('beforeinstallprompt', { cancelable: true })))
+  for (const dark of [false, true]) {
+    const actualTheme = await page.locator('.app-shell').evaluate(el => el.classList.contains('dark-mode'))
+    if (actualTheme !== dark) await page.locator('.theme-toggle').click()
+    for (const selector of ['.btn-install', '.badge:not(.success)', '.badge.success']) {
+      const row = await page.locator(selector).evaluate(el => {
+        const { color, backgroundColor } = getComputedStyle(el)
+        const luminance = rgb => rgb.match(/\d+/g).slice(0, 3).map(Number)
+          .map(c => c / 255).map(c => c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)
+          .reduce((sum, c, i) => sum + c * [0.2126, 0.7152, 0.0722][i], 0)
+        const fg = luminance(color), bg = luminance(backgroundColor)
+        return { color, ratio: (Math.max(fg, bg) + 0.05) / (Math.min(fg, bg) + 0.05) }
+      })
+      assert.equal(row.color, 'rgb(255, 255, 255)')
+      assert(row.ratio >= 4.5, 'Insufficient contrast: ' + selector + ' ratio=' + row.ratio)
+    }
+  }
+
   // Use a clean context with the generated PWA service worker enabled.
   const offline = await browser.newContext()
   const offlinePage = await offline.newPage()
@@ -97,7 +125,7 @@ try {
 
   assert.deepEqual(errors, [])
   console.log(
-    'CSV/TSV conversion, same-origin PDF text/image conversion and offline PWA reload passed',
+    'CSV/TSV conversion, same-origin PDF text/image conversion, interactive styles, and offline PWA reload passed',
   )
 } finally {
   await browser.close()

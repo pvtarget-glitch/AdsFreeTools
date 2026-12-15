@@ -278,7 +278,7 @@ const formatSize = bytes => {
 		padding: 0.2rem 0.5rem;
 		border-radius: 4px;
 		&.success {
-			background: var(--success);
+			background: #047857;
 		}
 	}
 }
