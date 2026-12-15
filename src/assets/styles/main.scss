@@ -175,7 +175,16 @@ label {
 	margin-bottom: 0.5rem;
 }
 
-input,
+input:is([type='checkbox'], [type='radio']) {
+	width: 18px;
+	height: 18px;
+	flex-shrink: 0;
+	margin: 0;
+	accent-color: var(--accent);
+	cursor: pointer;
+}
+
+input:not([type='checkbox'], [type='radio']),
 textarea,
 select {
 	width: 100%;

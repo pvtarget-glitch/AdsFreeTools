@@ -148,11 +148,11 @@ function copy() {
 
 .generator-grid {
 	display: grid;
-	grid-template-columns: 300px 1fr;
+	grid-template-columns: 300px minmax(0, 1fr);
 	gap: 2rem;
 
 	@media (max-width: 768px) {
-		grid-template-columns: 1fr;
+		grid-template-columns: minmax(0, 1fr);
 	}
 }
 
@@ -229,6 +229,7 @@ function copy() {
 }
 
 .canvas {
+	overflow: hidden;
 	flex: 1;
 	min-height: 300px;
 	background-image:
@@ -264,10 +265,13 @@ function copy() {
 		text-transform: uppercase;
 	}
 	pre {
+		white-space: pre-wrap;
+		overflow-wrap: anywhere;
+		max-width: 100%;
 		font-family: monospace;
 		line-height: 1.5;
 		color: #a5d6ff;
-		margin: 0;
+		margin: 1rem 0 0;
 	}
 	.btn-copy {
 		position: absolute;
