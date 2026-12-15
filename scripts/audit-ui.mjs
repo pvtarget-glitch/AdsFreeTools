@@ -108,6 +108,12 @@ async function run([key, path]) {
       entry.reason = exclusions[path]
     }
     if (!process.env.AUDIT_GEOMETRY_ONLY) {
+      // Measure the settled state, not the low-opacity middle of a fade-in.
+      // Leave infinite animations (spinners etc.) alone.
+      await page.waitForFunction(() => document.getAnimations().every(animation => {
+        const finite = Number.isFinite(animation.effect?.getComputedTiming().endTime)
+        return !finite || (!animation.pending && animation.playState !== 'running')
+      }), null, {timeout: 5000})
       const result = await new AxeBuilder({page}).withRules(['color-contrast']).analyze()
       for (const rule of result.violations)
         for (const node of rule.nodes) errors.push('contrast: ' + node.target.join(' ') + ' ' + node.failureSummary)
